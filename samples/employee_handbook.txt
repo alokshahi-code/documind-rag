@@ -1,0 +1,96 @@
+NORTHWIND ANALYTICS - EMPLOYEE HANDBOOK
+Version 4.2 - Effective January 2026
+
+1. COMPANY OVERVIEW
+
+Northwind Analytics builds data products for mid-sized logistics companies.
+The company was founded in 2018 and is headquartered in Austin, Texas, with a
+remote-first workforce across the United States and Canada. The legal entity is
+Northwind Analytics, Inc.
+
+2. WORKING HOURS AND REMOTE WORK
+
+Core collaboration hours are 10:00 to 15:00 Central Time, Monday through Friday.
+Outside those hours, employees may choose a schedule that fits their team,
+provided they work 40 hours per week. Fully remote work is permitted for all
+roles. Employees who live within 50 miles of the Austin office may use hot desks
+on a first-come basis. The company does not require a minimum number of office
+days.
+
+Each employee receives a one-time home office stipend of 750 USD, available
+after the first 30 days of employment. The stipend can be used for a desk,
+chair, monitor, or other equipment. Receipts must be submitted within 60 days.
+
+3. PAID TIME OFF
+
+Full-time employees accrue 20 days of paid vacation per year, credited at 1.67
+days per month. Vacation accrual begins on the first day of employment.
+Employees may carry over up to 5 unused vacation days into the next calendar
+year; carried days expire on March 31. Requests for vacation of three or more
+consecutive days should be submitted at least two weeks in advance.
+
+Sick leave is separate from vacation. Employees receive 10 paid sick days per
+year and may use them for their own illness or to care for an immediate family
+member. A doctor's note is required only for absences longer than three
+consecutive days.
+
+The company observes 11 paid holidays per year, including New Year's Day,
+Memorial Day, Independence Day, Labor Day, Thanksgiving, and the winter holiday
+period from December 24 through December 26.
+
+4. PARENTAL LEAVE
+
+All eligible employees receive 16 weeks of paid parental leave following the
+birth, adoption, or foster placement of a child. Leave may be taken within 12
+months of the event and may be split into at most two blocks. Employees must
+have completed 90 days of employment before the leave begins.
+
+5. EXPENSES AND TRAVEL
+
+Business expenses under 75 USD do not require prior approval. Expenses of 75 USD
+or more require manager approval before purchase. Receipts are mandatory for all
+reimbursements. Expense reports are due within 30 days of the expense date and
+are reimbursed on the next payroll cycle after approval.
+
+Economy class is the standard for flights under six hours. Premium economy is
+allowed for flights longer than six hours. Hotel reimbursement is capped at 250
+USD per night in Tier 1 cities and 180 USD per night elsewhere. Alcohol is not
+reimbursable unless it is part of a pre-approved client event.
+
+6. INFORMATION SECURITY
+
+All employees must use the company password manager and enable multi-factor
+authentication on company accounts. Passwords must be at least 14 characters.
+Company laptops must have full-disk encryption enabled and must lock after five
+minutes of inactivity. Confidential data may not be stored on personal devices
+or personal cloud accounts.
+
+Security incidents must be reported to security@northwind.example within one
+hour of discovery. Examples include lost devices, suspected phishing, accidental
+data sharing, and unauthorized access. Do not attempt to investigate a suspected
+incident alone; preserve evidence and contact the security team.
+
+7. CODE OF CONDUCT
+
+Employees are expected to treat colleagues, customers, and partners with
+respect. Harassment, discrimination, and retaliation are prohibited. Concerns
+may be raised with a manager, People Operations, or anonymously through the
+ethics hotline. The company investigates all reports promptly and prohibits
+retaliation against anyone who reports a concern in good faith.
+
+8. LEARNING AND DEVELOPMENT
+
+Each employee has an annual learning budget of 1,500 USD for courses,
+certifications, and conferences. Amounts above 1,500 USD require director
+approval. Employees may use up to 16 paid hours per year for approved learning
+activities during normal working hours.
+
+9. EQUIPMENT AND OFFBOARDING
+
+On the last day of employment, employees must return all company equipment,
+including laptops, monitors, security keys, and access cards. Access to company
+systems is disabled at the end of the final working day. Final pay includes all
+earned wages, unused vacation as required by applicable law, and approved
+expenses.
+
+Questions about this handbook can be sent to people@northwind.example.

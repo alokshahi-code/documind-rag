@@ -1,0 +1,102 @@
+AURORA X1 SMART DISPLAY - PRODUCT SPECIFICATIONS
+Model: AX1-2026
+Document revision: 3.0
+
+1. OVERVIEW
+
+The Aurora X1 is a 27-inch smart display designed for home offices and small
+conference rooms. It combines a high-resolution panel, a built-in camera, and a
+far-field microphone array. The device runs AuroraOS 3 and supports both wired
+and wireless connectivity.
+
+2. DISPLAY
+
+Panel size: 27 inches diagonal
+Resolution: 3840 x 2160 (4K UHD)
+Panel type: IPS LCD
+Brightness: 450 nits typical
+Contrast ratio: 1200:1
+Color coverage: 99 percent sRGB, 95 percent DCI-P3
+Refresh rate: 60 Hz
+Response time: 5 ms gray to gray
+HDR support: HDR10
+Touch: not supported on the standard model
+
+3. CAMERA AND AUDIO
+
+Camera: 12 megapixel with a 90-degree field of view
+Camera privacy: integrated physical shutter
+Microphones: four-mic far-field array with a pickup range of 5 meters
+Speakers: two 5 W stereo speakers
+Audio features: echo cancellation, noise suppression, automatic gain control
+
+4. PROCESSOR AND MEMORY
+
+System on chip: Aurora A7 quad-core
+CPU: four Arm Cortex-A78 cores up to 2.4 GHz
+GPU: Mali-G610 MC4
+RAM: 8 GB LPDDR5
+Storage: 128 GB eMMC 5.1
+Operating system: AuroraOS 3 (based on Android 14)
+
+5. CONNECTIVITY
+
+Wi-Fi: 802.11 a/b/g/n/ac/ax, dual-band 2.4 GHz and 5 GHz
+Bluetooth: 5.2
+Ethernet: one Gigabit RJ-45 port
+USB: one USB-C 3.2 Gen 1 port (data and DisplayPort alt mode), two USB-A 3.0 ports
+HDMI: one HDMI 2.0 input
+Wireless display: Miracast and AirPlay 2
+NFC: not supported
+
+6. POWER AND ENVIRONMENT
+
+Power input: 100-240 V AC, 50/60 Hz
+Power consumption: 65 W typical, 0.5 W standby
+Operating temperature: 0 to 40 degrees Celsius
+Storage temperature: -20 to 60 degrees Celsius
+Operating humidity: 10 to 85 percent, non-condensing
+
+7. PHYSICAL DIMENSIONS
+
+Width: 612 mm
+Height: 365 mm (without stand), 455 mm (with stand)
+Depth: 48 mm (panel), 210 mm (stand footprint)
+Weight: 5.8 kg without stand, 7.4 kg with stand
+VESA mount: 100 x 100 mm
+Stand adjustment: tilt -5 to 20 degrees, height adjustment 120 mm
+
+8. SECURITY AND PRIVACY
+
+Secure boot is enabled by default. The device receives monthly security patches
+for a minimum of four years from the date of purchase. Camera and microphone
+access can be disabled in settings; the camera also has a physical shutter.
+Local voice processing is available for basic commands, while cloud processing
+is used for advanced assistant features. Data collection for diagnostics is
+opt-in.
+
+9. PACKAGE CONTENTS
+
+Aurora X1 display
+Detachable stand and base
+Power adapter and regional cable
+USB-C cable (1.5 m)
+Quick start guide
+Cleaning cloth
+
+10. WARRANTY AND SUPPORT
+
+The Aurora X1 includes a two-year limited hardware warranty. The warranty covers
+manufacturing defects but excludes accidental damage, liquid damage, and
+unauthorized repairs. Extended warranty coverage of up to four additional years
+is available at purchase. Technical support is available 24 hours a day,
+seven days a week, through the Aurora support portal or by phone at
+1-800-555-0199.
+
+11. CERTIFICATIONS
+
+FCC Part 15 Class B
+CE
+RoHS
+Energy Star 8.0
+UL 62368-1

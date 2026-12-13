@@ -1,0 +1,32 @@
+[
+  {
+    "question": "What is the standard return window for most products?",
+    "expected_answer": "30 calendar days",
+    "expected_keywords": ["30 calendar days", "delivery date"],
+    "expected_document_ids": []
+  },
+  {
+    "question": "How many weeks of paid parental leave do eligible employees receive?",
+    "expected_answer": "16 weeks",
+    "expected_keywords": ["16 weeks", "paid parental leave"],
+    "expected_document_ids": []
+  },
+  {
+    "question": "What is the resolution of the Aurora X1 display?",
+    "expected_answer": "3840 x 2160 (4K UHD)",
+    "expected_keywords": ["3840 x 2160", "4K UHD"],
+    "expected_document_ids": []
+  },
+  {
+    "question": "How much is the home office stipend and when is it available?",
+    "expected_answer": "750 USD after the first 30 days of employment",
+    "expected_keywords": ["750 USD", "30 days"],
+    "expected_document_ids": []
+  },
+  {
+    "question": "What is the mattress sleep trial period?",
+    "expected_answer": "100 nights",
+    "expected_keywords": ["100-night", "night 21", "night 100"],
+    "expected_document_ids": []
+  }
+]

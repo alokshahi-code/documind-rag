@@ -1,0 +1,39 @@
+# Runtime dependencies for the Intelligent Document Q&A application.
+# Versions below were installed and verified together on Python 3.14 / Windows.
+# Python 3.11, 3.12, and 3.13 are also supported.
+
+# --- API server -------------------------------------------------------------
+fastapi==0.167.0
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34
+
+# --- settings and validation -------------------------------------------------
+pydantic==2.14.4
+pydantic-settings==2.16.4
+
+# --- persistence -------------------------------------------------------------
+SQLAlchemy==2.1.10
+
+# --- retrieval / vector store ------------------------------------------------
+chromadb==1.5.9
+langchain-core==1.9.4
+langchain-text-splitters==1.2.0
+
+# --- AI providers ------------------------------------------------------------
+openai==3.66.0
+google-genai==3.9.0
+
+# --- document extraction -----------------------------------------------------
+pymupdf==2.2
+pypdf==7.3.1
+
+# --- frontend ----------------------------------------------------------------
+streamlit==1.68.0
+requests==2.34.2
+
+# --- evaluation --------------------------------------------------------------
+# Retrieval/citation/grounding metrics use the Python standard library only;
+# there is no additional evaluation dependency to install.
+
+# --- async helpers -----------------------------------------------------------
+anyio==4.16.0

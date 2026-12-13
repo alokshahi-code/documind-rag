@@ -1,0 +1,53 @@
+# Render blueprint for the FastAPI backend.
+#
+# The Streamlit UI is deployed separately on Streamlit Community Cloud and
+# points at this service through the BACKEND_URL secret.
+#
+# A persistent disk is required so SQLite, ChromaDB vectors, and uploads
+# survive restarts. Render disks are only available on paid instance types.
+
+services:
+  - type: web
+    name: documind-api
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --app-dir backend
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: EMBEDDING_PROVIDER
+        value: gemini
+      # Set in the Render dashboard. Never commit real keys.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      # Optional: lock CORS to your Streamlit app URL.
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DOCS_ENABLED
+        value: "false"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      # Persist runtime data on the mounted disk.
+      - key: SQLITE_PATH
+        value: /var/data/app.db
+      - key: CHROMA_PERSIST_DIRECTORY
+        value: /var/data/chroma_db
+      - key: UPLOAD_DIRECTORY
+        value: /var/data/uploads
+    disk:
+      name: documind-data
+      mountPath: /var/data
+      sizeGB: 1
