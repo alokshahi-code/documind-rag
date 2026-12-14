@@ -15,22 +15,7 @@ from urllib.parse import quote
 import requests
 import streamlit as st
 
-def _config_value(name: str, default: str) -> str:
-    """Read a setting from env vars first, then from Streamlit secrets.
-
-    Local runs use ``.env`` / environment variables. Streamlit Community Cloud
-    exposes configured secrets through ``st.secrets`` instead, so support both.
-    """
-    value = os.getenv(name)
-    if value:
-        return value
-    try:
-        secret = st.secrets[name]
-    except Exception:
-        return default
-    return str(secret) if secret else default
-
-
+API_BASE = os.getenv("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
 REQUEST_TIMEOUT = 30
 LONG_REQUEST_TIMEOUT = (15, 600)
 UPLOAD_TIMEOUT = 300
@@ -43,8 +28,6 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
-
-API_BASE = _config_value("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
 
 
 # --------------------------------------------------------------------------- API
