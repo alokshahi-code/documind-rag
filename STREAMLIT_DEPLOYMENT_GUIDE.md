@@ -5,9 +5,13 @@ This guide is based on an inspection of the repository as it stands at commit
 which file Streamlit Cloud must run, what to put in every field, and which
 problems will break a hosted copy.
 
-> **Status:** the app has **not** been deployed to Streamlit Cloud yet. The
-> configuration below was verified locally (see F.4). Treat the live app as
-> unverified until the checklist in G.6 passes on the deployed URL.
+> **Status:** deployed and verified live.
+> - UI: <https://documind-rag-assistant-alok.streamlit.app>
+> - API: <https://documind-api-qdv4.onrender.com> (Render free Web Service)
+>
+> Uploading a document, asking a question, and receiving a cited answer were all
+> confirmed on the live app. Earlier app URLs under `...-ipyrcw.streamlit.app`
+> are stale and return "app does not exist".
 
 ---
 
@@ -155,9 +159,11 @@ or missing key on the backend shows up as `/health` `degraded` and
   configured.
 - The provider switcher in the sidebar lists what the backend reports as
   available. With only `GEMINI_API_KEY` set, OpenAI is unavailable — expected.
-- Streaming answers can still be interrupted by provider outages (`503`);
-  the UI shows "The Gemini response stream was interrupted." instead of a
-  partial answer.
+- Streaming answers can still be interrupted by provider outages (`503`) or by
+  hosts that buffer long-lived connections. On a remote backend the sidebar's
+  **Stream responses** toggle therefore defaults to off, and a stalled stream is
+  retried automatically over the non-streaming endpoint, so a full answer with
+  citations is still shown.
 
 ### E.2 ChromaDB persistence
 

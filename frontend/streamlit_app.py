@@ -37,7 +37,9 @@ def _config_value(name: str, default: str) -> str:
 REQUEST_TIMEOUT = (10, 60)
 LONG_REQUEST_TIMEOUT = (15, 600)
 UPLOAD_TIMEOUT = 300
-STREAM_TIMEOUT = (15, 300)
+# Read timeout for SSE: if no token arrives for this long the stream is treated as
+# stalled and the answer is retried over the non-streaming endpoint.
+STREAM_TIMEOUT = (15, 90)
 SIDEBAR_STATE_PATH = Path(__file__).resolve().parent.parent / "storage" / "sidebar_state.json"
 
 st.set_page_config(
@@ -50,6 +52,12 @@ st.set_page_config(
 # Public URL of the FastAPI service. Set BACKEND_URL as a Streamlit Cloud secret
 # (or an environment variable / .env entry locally).
 API_BASE = _config_value("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
+
+# Remote backends (Streamlit Cloud -> hosted API) buffer or stall SSE streams, so
+# streamed answers are opt-in there and default to the non-streaming path.
+_LOCAL_BACKEND = any(
+    host in API_BASE for host in ("127.0.0.1", "localhost", "0.0.0.0")
+)
 
 
 # --------------------------------------------------------------------------- API
@@ -2466,7 +2474,7 @@ def render_sidebar(
         top_k = int((config or {}).get("top_k", 5))
         threshold: float | None = None
         debug = False
-        streaming = True
+        streaming = _LOCAL_BACKEND
         use_threshold = (config or {}).get("similarity_threshold") is not None
 
         with st.container(key="sb-bottom"):
@@ -2522,7 +2530,9 @@ def render_sidebar(
                                 "Minimum similarity", 0.0, 0.95, default_threshold, step=0.05
                             )
                         debug = st.checkbox("Show retrieval details", value=False)
-                        streaming = st.checkbox("Stream responses", value=True)
+                        streaming = st.checkbox(
+                            "Stream responses", value=_LOCAL_BACKEND
+                        )
                         st.divider()
                         if st.button("Clear this chat", use_container_width=True):
                             _reset_chat(delete_backend=True)
@@ -2903,12 +2913,14 @@ def handle_prompt(
         if st.session_state.session_id:
             payload["session_id"] = st.session_state.session_id
 
+        stream_error: str | None = None
         if settings["streaming"]:
             thinking = st.empty()
             thinking.caption("Searching your documents…")
             time.sleep(0.05)
             placeholder = st.empty()
             answer = ""
+            got_done = False
             try:
                 with requests.post(
                     f"{API_BASE}/chat/stream",
@@ -2930,6 +2942,7 @@ def handle_prompt(
                             answer += str(data.get("text", ""))
                             placeholder.markdown(answer + "▌")
                         elif event_name == "done":
+                            got_done = True
                             meta = data
                             if data.get("sources"):
                                 sources = data["sources"]
@@ -2944,20 +2957,30 @@ def handle_prompt(
                             warnings = upload_warnings + server_warnings
                         elif event_name == "error":
                             raise ApiError(str(data.get("message", "Generation failed.")))
+                if not got_done:
+                    raise requests.RequestException("Stream ended before completion.")
                 thinking.empty()
                 answer = strip_citation_footer(answer, sources)
                 placeholder.markdown(answer)
             except (ApiError, requests.RequestException) as exc:
                 thinking.empty()
-                message = exc.message if isinstance(exc, ApiError) else "The response stream was interrupted."
-                st.error(message)
-                return
-        else:
+                placeholder.empty()
+                stream_error = (
+                    exc.message
+                    if isinstance(exc, ApiError)
+                    else "The response stream was interrupted."
+                )
+
+        if not settings["streaming"] or stream_error:
+            if stream_error:
+                st.caption("Streaming was interrupted — fetching the full answer…")
             answer = ""
             with st.spinner("Searching your documents…"):
                 try:
                     data = api_request("POST", "/chat/query", json=payload)
                 except ApiError as exc:
+                    if stream_error:
+                        st.error(stream_error)
                     st.error(exc.message)
                     return
             answer = str(data.get("answer", ""))
