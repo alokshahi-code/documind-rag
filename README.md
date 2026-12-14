@@ -16,6 +16,7 @@ Google Gemini · Streamlit
 - [Architecture](#architecture)
 - [Project layout](#project-layout)
 - [Quick start](#quick-start)
+- [Deployment](#deployment)
 - [Configuration](#configuration)
 - [API reference](#api-reference)
 - [How grounding and citations work](#how-grounding-and-citations-work)
@@ -280,6 +281,18 @@ python samples/generate_samples.py
 ```
 
 PDFs are written to `samples/pdf/`.
+
+---
+
+## Deployment
+
+- **Streamlit Community Cloud** runs the UI only. Main file path:
+  `frontend/streamlit_app.py`. The FastAPI backend must be hosted somewhere
+  public and supplied through the `BACKEND_URL` secret. Full walkthrough:
+  [`STREAMLIT_DEPLOYMENT_GUIDE.md`](STREAMLIT_DEPLOYMENT_GUIDE.md).
+- **Single container** (FastAPI + Streamlit behind one URL, no separate
+  backend): use the included `Dockerfile` + `start.sh`. See
+  [`DOCKER_DEPLOY.md`](DOCKER_DEPLOY.md).
 
 ---
 

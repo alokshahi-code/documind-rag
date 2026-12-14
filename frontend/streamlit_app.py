@@ -15,8 +15,26 @@ from urllib.parse import quote
 import requests
 import streamlit as st
 
-API_BASE = os.getenv("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
-REQUEST_TIMEOUT = 30
+
+def _config_value(name: str, default: str) -> str:
+    """Read a setting from environment variables, then Streamlit secrets.
+
+    Local runs use ``.env`` / environment variables. Streamlit Community
+    Cloud exposes configured secrets through ``st.secrets``, so support both.
+    """
+    value = os.getenv(name)
+    if value:
+        return value
+    try:
+        secret = st.secrets[name]
+    except Exception:
+        return default
+    return str(secret) if secret else default
+
+
+# (connect, read) seconds. The read window is generous so a cold sleeping
+# backend (free hosts wake in 30-60 s) can answer the first request.
+REQUEST_TIMEOUT = (10, 60)
 LONG_REQUEST_TIMEOUT = (15, 600)
 UPLOAD_TIMEOUT = 300
 STREAM_TIMEOUT = (15, 300)
@@ -28,6 +46,10 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+# Public URL of the FastAPI service. Set BACKEND_URL as a Streamlit Cloud secret
+# (or an environment variable / .env entry locally).
+API_BASE = _config_value("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
 
 
 # --------------------------------------------------------------------------- API

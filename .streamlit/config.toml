@@ -1,0 +1,15 @@
+# Settings applied when the app is launched from the repository root
+# (Streamlit Community Cloud, Docker, or `python run.py --all`).
+# The frontend also ships its own copy at frontend/.streamlit/config.toml.
+
+[server]
+headless = true
+# Match the backend's per-file limit so oversized uploads fail fast in the UI.
+maxUploadSize = 20
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
