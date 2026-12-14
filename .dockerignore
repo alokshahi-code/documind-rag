@@ -1,0 +1,21 @@
+# Never bake local secrets, virtualenvs, or runtime data into the image.
+.git
+.gitignore
+.gitattributes
+.venv
+venv
+env
+storage
+.env
+.env.*
+!.env.example
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+htmlcov
+.vscode
+.idea
+scripts
