@@ -3,14 +3,16 @@
 # The Streamlit UI is deployed separately on Streamlit Community Cloud and
 # points at this service through the BACKEND_URL secret.
 #
-# A persistent disk is required so SQLite, ChromaDB vectors, and uploads
-# survive restarts. Render disks are only available on paid instance types.
+# This blueprint targets Render's FREE plan: no persistent disk.
+# SQLite, ChromaDB vectors, and uploads live on the ephemeral filesystem and
+# are wiped whenever the service restarts or redeploys. Upgrade to "starter"
+# and re-add the disk block below when you need data to survive restarts.
 
 services:
   - type: web
     name: documind-api
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --app-dir backend
     healthCheckPath: /health
@@ -40,14 +42,16 @@ services:
         value: "false"
       - key: RATE_LIMIT_ENABLED
         value: "true"
-      # Persist runtime data on the mounted disk.
+      # Ephemeral storage on the free plan. The app creates these folders.
       - key: SQLITE_PATH
-        value: /var/data/app.db
+        value: storage/app.db
       - key: CHROMA_PERSIST_DIRECTORY
-        value: /var/data/chroma_db
+        value: storage/chroma_db
       - key: UPLOAD_DIRECTORY
-        value: /var/data/uploads
-    disk:
-      name: documind-data
-      mountPath: /var/data
-      sizeGB: 1
+        value: storage/uploads
+    # Free plans cannot attach disks. To persist data, switch plan to
+    # "starter" and uncomment:
+    # disk:
+    #   name: documind-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

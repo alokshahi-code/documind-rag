@@ -61,12 +61,20 @@ Git Credential Manager.
 6. Open `https://documind-api.onrender.com/health` — you should see a healthy
    JSON response.
 
-### Why a paid instance is recommended
+### Free plan vs persistent storage
 
-`render.yaml` requests a **1 GB disk** mounted at `/var/data`. SQLite,
-ChromaDB, and uploaded files live there. Render disks require a paid plan
-(Starter or higher). On a free instance the disk is ephemeral: documents and
-chat history are lost on every deploy or restart.
+`render.yaml` deploys on Render's **Free** plan. That gives you a working API
+at no cost, but the filesystem is ephemeral:
+
+- SQLite chat history, ChromaDB vectors, and uploaded files are **wiped** on
+  every redeploy or restart.
+- The service sleeps after ~15 minutes idle; the next request can take 30–60 s
+  to wake it.
+- 512 MB RAM — enough for this app's API calls, but not for local models.
+
+To keep data, change `plan: free` to `plan: starter` in `render.yaml` and
+uncomment the `disk:` block (`/var/data`) plus the three storage env vars that
+point there. The app creates those folders automatically.
 
 ### Alternative hosts
 
