@@ -34,7 +34,9 @@ def _config_value(name: str, default: str) -> str:
 
 # (connect, read) seconds. The read window is generous so a cold sleeping
 # backend (free hosts wake in 30-60 s) can answer the first request.
-REQUEST_TIMEOUT = (10, 60)
+# Free hosts cold-start in ~50 s, so the read timeout must cover wake-up plus
+# generation, not just the request itself.
+REQUEST_TIMEOUT = (10, 120)
 LONG_REQUEST_TIMEOUT = (15, 600)
 UPLOAD_TIMEOUT = 300
 # Read timeout for SSE: if no token arrives for this long the stream is treated as
